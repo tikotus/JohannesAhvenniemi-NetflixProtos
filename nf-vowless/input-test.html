@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Word Game</title>
+  <style>
+    /* CSS to style the page layout and buttons */
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f4f4f4;
+      font-family: Arial, sans-serif;
+      color: #333;
+    }
+    .container {
+      text-align: center;
+      padding: 20px;
+      background: #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      width: 500px;
+    }
+    .word {
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 4px;
+      margin-bottom: 20px;
+      color: #333;
+    }
+    .letter {
+      display: inline-block;
+      /* transition: color 0.3s; */ 
+    }
+    .used-letter {
+      color: #aaa; /* Gray out used letters */
+    }
+    .display-line {
+      font-size: 20px;
+      font-weight: bold;
+      margin: 10px 0 20px;
+      min-height: 30px;
+      color: #444;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .button, .clear-button {
+      font-size: 18px;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+    .button {
+      background-color: #3498db;
+      color: #fff;
+    }
+    .button:hover {
+      background-color: #2980b9;
+    }
+    .consonant-button {
+      background-color: #e67e22;
+      color: #fff;
+    }
+    .consonant-button:hover {
+      background-color: #d35400;
+    }
+    .disabled-button {
+      background-color: #ccc;
+      color: #777;
+      cursor: not-allowed;
+    }
+    .disabled-button:hover {
+      background-color: #ccc;
+      color: #777;
+      cursor: not-allowed;
+    }
+    .clear-button {
+      background-color: #e74c3c;
+      color: #fff;
+      margin-top: 15px;
+      width: auto;
+      padding: 8px 12px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .clear-button:hover {
+      background-color: #c0392b;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Display the word without vowels and mark letters as used -->
+    <div class="word" id="titleWord">
+      <span class="letter" data-letter="P">P</span>
+      <span class="letter" data-letter="H">H</span>
+      <span class="letter" data-letter="R">R</span>
+    </div>
+    
+    <!-- Line to show selected letters -->
+    <div class="display-line" id="displayLine"></div>
+    
+    <!-- Buttons for selecting letters -->
+    <div class="buttons" id="buttonsContainer"></div>
+    
+    <!-- Clear button to reset the selection -->
+    <button class="clear-button" onclick="clearSelection()">Clear</button>
+  </div>
+
+  <script>
+    // JavaScript to manage the game logic
+    const secretWord = 'EUPHORIA';
+    const vowels = ['A', 'E', 'I', 'O', 'U', 'Y'];
+    const consonants = Array.from(new Set(secretWord.replace(/[AEIOU]/gi, '').split('')));
+    let consonantIndex = 0;
+    const selectedLetters = [];
+
+    const displayLine = document.getElementById('displayLine');
+    const buttonsContainer = document.getElementById('buttonsContainer');
+    const titleWord = document.getElementById('titleWord');
+
+    function updateButtons() {
+      // Clear the button container
+      buttonsContainer.innerHTML = '';
+      
+      // Add vowel buttons
+      vowels.forEach(vowel => {
+        const button = document.createElement('button');
+        button.textContent = vowel;
+        button.className = 'button';
+        button.onclick = () => selectLetter(vowel);
+        buttonsContainer.appendChild(button);
+      });
+      
+      // Add current consonant button, or an empty disabled button if no consonants left
+      const consonantButton = document.createElement('button');
+      if (consonantIndex < consonants.length) {
+        consonantButton.textContent = consonants[consonantIndex];
+        consonantButton.className = 'button consonant-button';
+        consonantButton.onclick = () => selectLetter(consonants[consonantIndex]);
+      } else {
+        consonantButton.textContent = '';
+        consonantButton.className = 'button disabled-button';
+        consonantButton.disabled = true;
+      }
+      buttonsContainer.appendChild(consonantButton);
+    }
+
+    function selectLetter(letter) {
+      // Add the selected letter to the display line
+      selectedLetters.push(letter);
+      displayLine.textContent = selectedLetters.join('');
+      
+      // If a consonant is selected, move to the next consonant in the list
+      if (letter === consonants[consonantIndex]) {
+        consonantIndex++;
+      }
+      
+      // Gray out the used letter in the title word if it matches
+      Array.from(titleWord.children).forEach(span => {
+        if (span.getAttribute('data-letter') === letter) {
+          span.classList.add('used-letter');
+        }
+      });
+
+      // Update the buttons
+      updateButtons();
+    }
+
+    function clearSelection() {
+      // Clear the selected letters and reset consonant index
+      selectedLetters.length = 0;
+      consonantIndex = 0;
+      displayLine.textContent = '';
+      
+      // Remove the gray color from all title word letters
+      Array.from(titleWord.children).forEach(span => {
+        span.classList.remove('used-letter');
+      });
+
+      // Update the buttons
+      updateButtons();
+    }
+
+    // Initialize the buttons on page load
+    updateButtons();
+  </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arrow Grid Game</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+    canvas {
+      border: 0px solid #000;
+      background-color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="700" height="700"></canvas>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    const GRID_SIZE = 7;
+    const CELL_SIZE = 100;  // Canvas is 700x700, so each cell is 100x100
+
+    // Define the grid and state
+    let grid = [];
+    let cellToggled = [];
+
+    // Randomize arrows for each cell
+    function randomizeArrows() {
+      for (let row = 0; row < GRID_SIZE; row++) {
+        grid[row] = [];
+        cellToggled[row] = [];
+        for (let col = 0; col < GRID_SIZE; col++) {
+          grid[row][col] = {
+            top: Math.random() > 0.5,
+            right: Math.random() > 0.5,
+            bottom: Math.random() > 0.5,
+            left: Math.random() > 0.5
+          };
+          cellToggled[row][col] = false; // Initially, all cells are toggled off
+        }
+      }
+    }
+
+    // Draw arrows in a specific direction
+    function drawArrow(x, y, direction) {
+      const arrowSize = 10;
+      ctx.beginPath();
+      switch (direction) {
+        case 'top':
+          ctx.moveTo(x + CELL_SIZE / 2, y + arrowSize);
+          ctx.lineTo(x + CELL_SIZE / 2 - arrowSize, y + arrowSize * 2);
+          ctx.lineTo(x + CELL_SIZE / 2 + arrowSize, y + arrowSize * 2);
+          break;
+        case 'right':
+          ctx.moveTo(x + CELL_SIZE - arrowSize, y + CELL_SIZE / 2);
+          ctx.lineTo(x + CELL_SIZE - arrowSize * 2, y + CELL_SIZE / 2 - arrowSize);
+          ctx.lineTo(x + CELL_SIZE - arrowSize * 2, y + CELL_SIZE / 2 + arrowSize);
+          break;
+        case 'bottom':
+          ctx.moveTo(x + CELL_SIZE / 2, y + CELL_SIZE - arrowSize);
+          ctx.lineTo(x + CELL_SIZE / 2 - arrowSize, y + CELL_SIZE - arrowSize * 2);
+          ctx.lineTo(x + CELL_SIZE / 2 + arrowSize, y + CELL_SIZE - arrowSize * 2);
+          break;
+        case 'left':
+          ctx.moveTo(x + arrowSize, y + CELL_SIZE / 2);
+          ctx.lineTo(x + arrowSize * 2, y + CELL_SIZE / 2 - arrowSize);
+          ctx.lineTo(x + arrowSize * 2, y + CELL_SIZE / 2 + arrowSize);
+          break;
+      }
+      ctx.fill();
+    }
+
+    // Draw the grid with arrows and cell lines
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      for (let row = 0; row < GRID_SIZE; row++) {
+        for (let col = 0; col < GRID_SIZE; col++) {
+          const x = col * CELL_SIZE;
+          const y = row * CELL_SIZE;
+
+          // Draw the cell border
+          ctx.strokeStyle = "#00000055";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, y, CELL_SIZE, CELL_SIZE);
+          ctx.lineWidth = 4;
+
+          // Draw the arrows
+          ctx.fillStyle = (cellToggled[row][col]) ? "#000000ff" : "#00000055" 
+
+          const cell = grid[row][col];
+          if (cell.top) drawArrow(x, y, 'top');
+          if (cell.right) drawArrow(x, y, 'right');
+          if (cell.bottom) drawArrow(x, y, 'bottom');
+          if (cell.left) drawArrow(x, y, 'left');
+
+          // Check if cell is toggled
+          if (cellToggled[row][col]) {
+            ctx.strokeStyle = "#000000ff";
+            ctx.beginPath();
+            
+            // Draw top arrow line
+            if (cell.top) {
+              ctx.moveTo(x, y);
+              ctx.lineTo(x + CELL_SIZE, y);
+            }
+            // Draw right arrow line
+            if (cell.right) {
+              ctx.moveTo(x + CELL_SIZE, y);
+              ctx.lineTo(x + CELL_SIZE, y + CELL_SIZE);
+            }
+            // Draw bottom arrow line
+            if (cell.bottom) {
+              ctx.moveTo(x, y + CELL_SIZE);
+              ctx.lineTo(x + CELL_SIZE, y + CELL_SIZE);
+            }
+            // Draw left arrow line
+            if (cell.left) {
+              ctx.moveTo(x, y);
+              ctx.lineTo(x, y + CELL_SIZE);
+            }
+            
+            ctx.stroke();
+          }
+        }
+      }
+    }
+
+    // Handle click event to toggle cells
+    canvas.addEventListener('click', function(event) {
+      const rect = canvas.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+
+      const col = Math.floor(x / CELL_SIZE);
+      const row = Math.floor(y / CELL_SIZE);
+
+      if (row >= 0 && row < GRID_SIZE && col >= 0 && col < GRID_SIZE) {
+        cellToggled[row][col] = !cellToggled[row][col];
+        drawGrid();
+      }
+    });
+
+    // Initialize the game
+    randomizeArrows();
+    drawGrid();
+  </script>
+</body>
+</html>

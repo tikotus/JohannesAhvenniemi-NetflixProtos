@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Fruits",
+    "words": [
+        {
+            "word": "RNG",
+            "clue": "Citrus classic",
+            "answer": "ORANGE"
+        },
+        {
+            "word": "VCD",
+            "clue": "Green, creamy fruit",
+            "answer": "AVOCADO"
+        },
+        {
+            "word": "PRCT",
+            "clue": "Soft, sweet stone fruit",
+            "answer": "APRICOT"
+        },
+        {
+            "word": "LV",
+            "clue": "Small, oil-rich fruit",
+            "answer": "OLIVE"
+        },
+        {
+            "word": "C",
+            "clue": "Tropical superfruit",
+            "answer": "ACAI"
+        }
+    ],
+    "fakes": [
+        "KLM"
+    ]
+}

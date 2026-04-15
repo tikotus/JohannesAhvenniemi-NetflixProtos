@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Famous Places",
+    "words": [
+        {
+            "word": "STRL",
+            "clue": "Reefs and marsupials.",
+            "answer": "AUSTRALIA"
+        },
+        {
+            "word": "RGNTN",
+            "clue": "Tango and pampas.",
+            "answer": "ARGENTINA"
+        },
+        {
+            "word": "NDNS",
+            "clue": "Volcanoes and temples.",
+            "answer": "INDONESIA"
+        },
+        {
+            "word": "THP",
+            "clue": "Coffee and highlands.",
+            "answer": "ETHIOPIA"
+        },
+        {
+            "word": "TL",
+            "clue": "Ruins and pasta.",
+            "answer": "ITALY"
+        }
+    ]
+}

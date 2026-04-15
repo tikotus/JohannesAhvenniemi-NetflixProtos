@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Fictional Creatures",
+    "words": [
+        {
+            "word": "DRGN",
+            "clue": "Scales and fiery breath",
+            "answer": "DRAGON"
+        },
+        {
+            "word": "GNM",
+            "clue": "Tends to the garden",
+            "answer": "GNOME"
+        },
+        {
+            "word": "VMPR",
+            "clue": "Prefers the shade",
+            "answer": "VAMPIRE"
+        },
+        {
+            "word": "BGFT",
+            "clue": "Not the most photogenic",
+            "answer": "BIGFOOT"
+        },
+        {
+            "word": "PHNX",
+            "clue": "Born of fire",
+            "answer": "PHOENIX"
+        }
+    ],
+    "fakes": [
+        "AAO"
+    ]
+}

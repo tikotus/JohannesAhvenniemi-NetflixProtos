@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "In the morning",
+    "words": [
+        {
+            "word": "CFF",
+            "clue": "Bean brew",
+            "answer": "COFFEE"
+        },
+        {
+            "word": "TST",
+            "clue": "Under the marmelade",
+            "answer": "TOAST"
+        },
+        {
+            "word": "SNRS",
+            "clue": "Blinding light",
+            "answer": "SUNRISE"
+        },
+        {
+            "word": "JC",
+            "clue": "Vitamins in a squeeze",
+            "answer": "JUICE"
+        },
+        {
+            "word": "RSTR",
+            "clue": "Avian alarm clock",
+            "answer": "ROOSTER"
+        }
+    ],
+    "fakes": [
+        "EOA"
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "In a Restaurant",
+    "words": [
+        {
+            "word": "crs",
+            "clue": "The route a ship charts",
+            "answer": "COURSE"
+        },
+        {
+            "word": "rgn",
+            "clue": "A herb that goes well on something flat",
+            "answer": "OREGANO"
+        },
+        {
+            "word": "cntr",
+            "clue": "Reply to an argument",
+            "answer": "COUNTER"
+        },
+        {
+            "word": "chs",
+            "clue": "Some love it smelly",
+            "answer": "CHEESE"
+        },
+        {
+            "word": "sld",
+            "clue": "A mix favored by herbivores",
+            "answer": "SALAD"
+        }
+    ]
+}

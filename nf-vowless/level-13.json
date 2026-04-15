@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Famous Brands",
+    "words": [
+        {
+            "word": "DDS",
+            "clue": "Three stripes.",
+            "answer": "ADIDAS"
+        },
+        {
+            "word": "PPL",
+            "clue": "Bite of innovation.",
+            "answer": "APPLE"
+        },
+        {
+            "word": "VLV",
+            "clue": "Safety and Swedish engineering.",
+            "answer": "VOLVO"
+        },
+        {
+            "word": "CCCL",
+            "clue": "Classic red and bubbles.",
+            "answer": "COCA-COLA"
+        },
+        {
+            "word": "NK",
+            "clue": "Just do it.",
+            "answer": "NIKE"
+        }
+    ]
+}

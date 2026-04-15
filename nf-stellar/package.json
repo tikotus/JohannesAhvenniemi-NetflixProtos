@@ -1,0 +1,21 @@
+{
+  "name": "stellar",
+  "version": "1.0.0",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "There's a level that I first couldn't solve, but then I think the solution was to apply two rules at once. I guess that's ok? A cell wasn't valid because if it was it would be on the same row as the last remaining one, and be adjacent to the last remaining one, depending on which order the two rules would be applied. Anyways, the level also had two optimal solutions. Fixed that with optN and checking there's only 1.",
+  "devDependencies": {
+    "parcel": "^2.12.0",
+    "prettier": "^3.3.2",
+    "typescript": "^5.5.2"
+  },
+  "dependencies": {
+    "@pixi/sound": "^6.0.0",
+    "pixi.js": "^8.2.1"
+  },
+  "main": "index.js"
+}

@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Famous Landmarks",
+    "words": [
+        {
+            "word": "PRMD",
+            "clue": "Triangular tomb",
+            "answer": "PYRAMID"
+        },
+        {
+            "word": "FFLTWR",
+            "clue": "Iron giant of romance",
+            "answer": "EIFFEL TOWER"
+        },
+        {
+            "word": "BGBN",
+            "clue": "Always on time",
+            "answer": "BIG BEN"
+        },
+        {
+            "word": "CLSSM",
+            "clue": "Bread and games",
+            "answer": "COLOSSEUM"
+        },
+        {
+            "word": "TJMHL",
+            "clue": "Marble ode to love",
+            "answer": "TAJ MAHAL"
+        }
+    ],
+    "fakes": [
+        "AOU"
+    ]
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Minesweeper with Lives</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+    }
+
+    #game-board {
+      display: grid;
+      grid-template-columns: repeat(5, 50px);
+      grid-template-rows: repeat(5, 50px);
+      gap: 2px;
+    }
+
+    .cell {
+      width: 50px;
+      height: 50px;
+      background-color: lightgray;
+      border: 1px solid #999;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .cell.revealed {
+      background-color: white;
+      cursor: default;
+    }
+
+    #lives {
+      margin-bottom: 20px;
+      font-size: 24px;
+    }
+
+    #message {
+      font-size: 20px;
+      color: red;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="lives">Gems: 15</div>
+  <div id="game-board"></div>
+  <div id="message"></div>
+  <div id="result"></div>
+
+  <script>
+    const mineIcon = "💎"
+    const boardSize = 5;
+    const numMines = 5;
+    let found = 0;
+    const board = [];
+    
+    // DOM Elements
+    const livesDisplay = document.getElementById('lives');
+    const messageDisplay = document.getElementById('message');
+    const resultDisplay = document.getElementById('result');
+    const gameBoard = document.getElementById('game-board');
+
+    function generateRandomNonAdjacentIndices(size = 5) {
+      const grid = Array(size).fill(null).map(() => Array(size).fill(0));
+      const positions = [];
+
+      // Helper function to check if a position is valid (i.e., no adjacent indices)
+      function isValid(row, col) {
+        const directions = [
+          [-1, -1], [-1, 0], [-1, 1],
+          [0, -1], /* current */[0, 1],
+          [1, -1], [1, 0], [1, 1]
+        ];
+        for (const [dx, dy] of directions) {
+          const newRow = row + dx;
+          const newCol = col + dy;
+          if (newRow >= 0 && newRow < size && newCol >= 0 && newCol < size && grid[newRow][newCol] === 1) {
+            return false;
+          }
+        }
+        for (let y = 0; y < size; ++y)
+        {
+          if (grid[y][col] === 1) return false;
+        }
+        return true;
+      }
+
+      // Generate random unique indices ensuring no two are adjacent
+      function placeIndices() {
+        for (let row = 0; row < size; row++) {
+          const availableColumns = [];
+          for (let col = 0; col < size; col++) {
+            if (isValid(row, col)) {
+              availableColumns.push(col);
+            }
+          }
+
+          if (availableColumns.length === 0) {
+            return false; // No valid columns left, restart process
+          }
+
+          // Randomly pick one column from available columns for the current row
+          const chosenColumn = availableColumns[Math.floor(Math.random() * availableColumns.length)];
+          grid[row][chosenColumn] = 1;
+          positions.push([row, chosenColumn]);
+        }
+
+        return true;
+      }
+
+      // Retry until a valid solution is found
+      while (!placeIndices()) {
+        // Reset grid and positions if failed
+        grid.forEach(row => row.fill(0));
+        positions.length = 0;
+      }
+
+      return positions;
+    }
+
+
+    // Initialize the game
+    function init() {
+      // Reset the board and lives
+      lives = 15;
+      livesDisplay.textContent = `Gems: ${found}/${numMines}`
+      messageDisplay.textContent = '';
+      gameBoard.innerHTML = '';
+
+      // Create an empty board
+      for (let i = 0; i < boardSize; i++) {
+        board[i] = [];
+        for (let j = 0; j < boardSize; j++) {
+          board[i][j] = { mine: false, revealed: false, adjacentMines: 0 };
+        }
+      }
+
+      // Randomly place mines
+      let placedMines = 0;
+      const coords = generateRandomNonAdjacentIndices(boardSize)
+      for (let coord of coords)
+      {
+          board[coord[0]][coord[1]].mine = true;
+          placedMines++;
+      }
+
+      // Calculate adjacent mines for each cell
+      for (let i = 0; i < boardSize; i++) {
+        for (let j = 0; j < boardSize; j++) {
+          if (!board[i][j].mine) {
+            board[i][j].adjacentMines = countAdjacentMines(i, j); // countNeighboringMines(i, j);
+          }
+        }
+      }
+
+      // Render the board
+      renderBoard();
+      // revealBoard();
+    }
+
+    // Count mines around a given cell
+    function countAdjacentMines(x, y) {
+      let count = 0;
+
+      for (let i = -1; i <= 1; i++) {
+        for (let j = -1; j <= 1; j++) {
+          const nx = x + i;
+          const ny = y + j;
+          if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize && board[nx][ny].mine) {
+            count++;
+          }
+        }
+      }
+      return count;
+
+    }
+
+    function countNeighboringMines(x, y) {
+      let count = 0;
+
+      for (let i = -1; i <= 1; i++) {
+        const nx = x + i;
+        const ny = y;
+        if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize && board[nx][ny].mine) {
+          count++;
+        }
+      }
+      for (let j = -1; j <= 1; j++) {
+        const nx = x;
+        const ny = y + j;
+        if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize && board[nx][ny].mine) {
+          count++;
+        }
+      }
+
+      return count;
+
+    }
+
+    function countAlignedMines(x, y) {
+      let count = 0;
+
+      for (let i = 0; i < boardSize; i++) {
+        const nx = i;
+        const ny = y;
+        if (board[nx][ny].mine) {
+          count++;
+        }
+      }
+      for (let j = 0; j < boardSize; j++) {
+        const nx = x;
+        const ny = j;
+        if (board[nx][ny].mine) {
+          count++;
+        }
+      }
+      return count;
+
+    }
+    /*
+    for (let i = -1; i <= 1; i++) {
+      const nx = x + i;
+        const ny = y;
+      if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize && board[nx][ny].mine) {
+          count++;
+        }
+    }
+    for (let j = -1; j <= 1; j++) {
+        const nx = x;
+        const ny = y + j;
+        if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize && board[nx][ny].mine) {
+          count++;
+        }
+      }
+        */
+
+    // Render the board
+    function renderBoard() {
+      for (let i = 0; i < boardSize; i++) {
+        for (let j = 0; j < boardSize; j++) {
+          const cell = document.createElement('div');
+          cell.classList.add('cell');
+          cell.dataset.x = i;
+          cell.dataset.y = j;
+          cell.addEventListener('click', onCellClick);
+          gameBoard.appendChild(cell);
+        }
+      }
+    }
+
+    // Handle cell click
+    function onCellClick(event) {
+      const x = parseInt(event.target.dataset.x);
+      const y = parseInt(event.target.dataset.y);
+      if (board[x][y].revealed) return;
+      const cellData = board[x][y];
+      if (cellData.mine) resultDisplay.textContent = resultDisplay.textContent + mineIcon;
+      else resultDisplay.textContent = resultDisplay.textContent + "🟫";
+      revealCell(x, y);
+      // revealAdjacentCells(x, y);
+    }
+
+    // Reveal a cell
+    function revealCell(x, y) {
+      const cellData = board[x][y];
+      const cell = gameBoard.children[x * boardSize + y];
+
+      if (cellData.revealed) return;
+
+      cellData.revealed = true;
+      cell.classList.add('revealed');
+
+      if (cellData.mine) {
+        cell.textContent = mineIcon;
+        ++found;
+        // revealAdjacentCells(x, y);
+        livesDisplay.textContent = `Gems: ${found}/${numMines}`
+        if (found === numMines) {
+          messageDisplay.textContent = 'Level completed!';
+          revealBoard();
+          return;
+        }
+      } else {
+        cell.textContent = cellData.adjacentMines > 0 ? cellData.adjacentMines : '0';
+        if (cellData.adjacentMines === 0) {
+          // revealAdjacentCells(x, y);
+        }
+      }
+
+      checkWinCondition();
+    }
+
+    // Reveal adjacent cells if the current cell has no adjacent mines
+    function revealAdjacentCells(x, y) {
+      for (let i = -1; i <= 1; i++) {
+        for (let j = -1; j <= 1; j++) {
+          const nx = x + i;
+          const ny = y + j;
+          if (nx >= 0 && ny >= 0 && nx < boardSize && ny < boardSize) {
+            revealCell(nx, ny);
+          }
+        }
+      }
+    }
+
+    // Reveal all mines when the game is over
+    function revealBoard() {
+      for (let x = 0; x < boardSize; ++x) {
+        for (let y = 0; y < boardSize; ++y) {
+          revealCell(x, y);
+        }
+      }
+    }
+
+    // Check if the player has won the game
+    function checkWinCondition() {
+      let unrevealedCells = 0;
+      for (let i = 0; i < boardSize; i++) {
+        for (let j = 0; j < boardSize; j++) {
+          if (!board[i][j].revealed && !board[i][j].mine) {
+            unrevealedCells++;
+          }
+        }
+      }
+
+      if (unrevealedCells === 0) {
+        messageDisplay.textContent = 'You Win!';
+        revealBoard();
+      }
+    }
+
+    // Start the game
+    init();
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,72 @@
+/* CSS Reset for Fullscreen Canvas */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevents scrollbars */
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: block; /* Removes default margin for the canvas */
+}
+
+/* Ensures the canvas is always full screen */
+canvas {
+    width: 100svw;
+    height: 100svh;
+    object-fit: cover;
+}
+
+/* Optional: Prevents users from selecting content and improves game interaction */
+html, body, canvas {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Opera, and Firefox */
+    touch-action: manipulation;
+}
+
+div.buttons {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+    padding: 20px 0;
+    display: flex;
+    justify-content: center; /* Centers child elements horizontally */
+    align-items: center; /* Centers child elements vertically */
+    pointer-events: none;
+}
+
+button {
+    pointer-events: all;
+    background-color: #d38381; /* Base color */
+    color: white; /* White text */
+    padding: 12px 24px; /* Padding around the text */
+    margin:5px;
+    border: none; /* Remove borders */
+    border-radius: 30px; /* Rounded corners */
+    font-size: 16px; /* Font size */
+    font-weight: bold; /* Bold text */
+    cursor: pointer; /* Pointer cursor on hover */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Subtle shadow for depth */
+    transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s;
+  }
+  
+  button:hover {
+    background-color: #b96b69; /* Darker shade of the base color on hover */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2); /* More prominent shadow on hover */
+    transform: translateY(-2px); /* Slight lift effect */
+  }
+  
+  button:active {
+    background-color: #9e5a58; /* Even darker shade when pressed */
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); /* Lower shadow on press */
+    transform: translateY(0); /* Reset the lift effect */
+  }
+  
+  button.tool {
+    background-color: #81b9d3;
+  }

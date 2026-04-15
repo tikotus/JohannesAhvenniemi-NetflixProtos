@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Famous Movies",
+    "words": [
+        {
+            "word": "NCPTN",
+            "clue": "Layers within layers.",
+            "answer": "INCEPTION"
+        },
+        {
+            "word": "VTR",
+            "clue": "Beyond Earth, all is blue.",
+            "answer": "AVATAR"
+        },
+        {
+            "word": "NTRSTLLR",
+            "clue": "Time's relative journey.",
+            "answer": "INTERSTELLAR"
+        },
+        {
+            "word": "TTNC",
+            "clue": "An unsinkable fate.",
+            "answer": "TITANIC"
+        },
+        {
+            "word": "GLDTR",
+            "clue": "Victory at any cost.",
+            "answer": "GLADIATOR"
+        }
+    ]
+}

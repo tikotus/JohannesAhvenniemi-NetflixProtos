@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drag and Drop</title>
+<style>
+    body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: Arial, sans-serif;
+}
+
+.buttons-container {
+  margin: 20px;
+}
+
+.draggable-button {
+  margin: 0 10px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+
+.letters-container {
+  display: flex;
+  margin-top: 20px;
+}
+
+.letter {
+  width: 80px;
+  height: 80px;
+  margin: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #000;
+  font-size: 24px;
+}
+
+</style>
+</head>
+<body>
+
+<div class="buttons-container">
+  <button class="draggable-button" draggable="true">Button 1</button>
+  <button class="draggable-button" draggable="true">Button 2</button>
+</div>
+
+<div class="letters-container">
+  <div class="letter" ondrop="drop(event)" ondragover="allowDrop(event)">A</div>
+  <div class="letter" ondrop="drop(event)" ondragover="allowDrop(event)">B</div>
+  <div class="letter" ondrop="drop(event)" ondragover="allowDrop(event)">C</div>
+</div>
+
+<script>
+    // Allow the drop event to occur
+function allowDrop(event) {
+  event.preventDefault();
+}
+
+// Handle the start of the drag event
+function drag(event) {
+    console.log("drag")
+  event.dataTransfer.setData("text", event.target.outerHTML);
+}
+
+// Handle the drop event
+function drop(event) {
+  event.preventDefault();
+  
+  // Get the button data
+  let buttonHTML = event.dataTransfer.getData("text");
+  
+  // Append a copy of the button to the letter div
+  event.target.insertAdjacentHTML("beforeend", buttonHTML);
+}
+</script>
+</body>
+</html>

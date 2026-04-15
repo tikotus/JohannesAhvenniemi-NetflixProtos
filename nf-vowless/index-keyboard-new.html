@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Design</title>
+  <style>
+    html {
+      height: 450px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .form-row .consonants {
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-right: 10px;
+    }
+
+    .form-row .hint {
+      color: #555;
+      font-size: 0.9em;
+      text-align: right;
+    }
+
+    .form-input {
+      display: flex;
+      width: 100%;
+      align-items: center;
+    }
+
+    .form-input input {
+      flex: 1;
+      padding: 0px 5px 0px 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 20px;
+      height:35px;
+      box-sizing: border-box;
+      text-transform: uppercase;
+    }
+
+    .form-input button {
+      width: 35px;
+      height: 35px;
+      background-color: #0797E8;
+      color: #F9F9F9;
+      border: none;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .form-input button:hover {
+      background-color: #1677b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">WK</div>
+        <div class="hint">It repeats every seven days</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="wk" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">BRTHD</div>
+        <div class="hint">Have a happy one</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="brthd" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">HRGLSS</div>
+        <div class="hint">It's in your hands but slips away</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="hrglss" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">TM</div>
+        <div class="hint">It waits for no one</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="tm" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">SNST</div>
+        <div class="hint">A start and an end</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="snst" />
+        <button>?</button>
+      </div>
+    </div>
+  </div>
+
+    <script>
+let gameData = {};
+let correctCount = 0;
+
+function getURLParameter(name) {
+    return new URLSearchParams(window.location.search).get(name);
+}
+
+function loadGame() {
+    const sourceUrl = getURLParameter('source') || "default-level.json";
+
+    if (sourceUrl) {
+        fetch(sourceUrl)
+            .then(response => response.json())
+            .then(data => {
+                gameData = data;
+                renderGame();
+            })
+            .catch(error => {
+                gameData = JSON.parse(`{
+                    "title": "Guess the Vowless Words!",
+                    "theme": "Everyday Concepts",
+                    "words": [
+                        {
+                            "clue": "It repeats every seven days.",
+                            "answer": "WEEK"
+                        },
+                        {
+                            "clue": "Have a happy one.",
+                            "answer": "BIRTHDAY"
+                        },
+                        {
+                            "clue": "It's in your hands but slips away.",
+                            "answer": "HOURGLASS"
+                        },
+                        {
+                            "clue": "It waits for no one.",
+                            "answer": "TIME"
+                        },
+                        {
+                            "clue": "A start and an end.",
+                            "answer": "SUNSET"
+                        }
+                    ]
+                }`);
+                renderGame();
+            });
+    }
+}
+
+function renderGame() {
+    const container = document.querySelector('.container');
+    container.innerHTML = ''; // Clear existing content
+
+    gameData.words.forEach((wordData, index) => {
+        const formGroup = document.createElement('div');
+        formGroup.classList.add('form-group');
+
+        const formRow = document.createElement('div');
+        formRow.classList.add('form-row');
+
+        const consonantsDiv = document.createElement('div');
+        consonantsDiv.classList.add('consonants');
+        consonantsDiv.textContent = wordData.answer.replace(/[AEIOUY]/gi, '');
+
+        const hintDiv = document.createElement('div');
+        hintDiv.classList.add('hint');
+        hintDiv.textContent = wordData.clue;
+
+        formRow.appendChild(consonantsDiv);
+        formRow.appendChild(hintDiv);
+
+        const formInput = document.createElement('div');
+        formInput.classList.add('form-input');
+
+        const input = document.createElement('input');
+        input.setAttribute('type', 'text');
+        input.setAttribute('id', `input${index}`);
+        input.setAttribute('data-answer', wordData.answer.toUpperCase());
+
+        const button = document.createElement('button');
+        button.textContent = '?';
+        button.onclick = () => showHint(wordData.clue);
+
+        input.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault();
+                validateInput(input, index);
+            }
+        });
+
+        formInput.appendChild(input);
+        formInput.appendChild(button);
+
+        formGroup.appendChild(formRow);
+        formGroup.appendChild(formInput);
+
+        container.appendChild(formGroup);
+    });
+}
+
+function validateInput(input, index) {
+    const userAnswer = input.value.toUpperCase().replace(/[^A-Z]/g, '');
+    const correctAnswer = input.getAttribute('data-answer');
+
+    if (userAnswer === correctAnswer) {
+        input.style.borderColor = '#28a745'; // Green for correct
+        input.style.backgroundColor = '#eaffea';
+        input.disabled = true; // Disable the input after correct answer
+        correctCount++;
+
+        // Move to the next input field
+        const nextInput = document.getElementById(`input${index + 1}`);
+        if (nextInput) {
+            nextInput.focus();
+        }
+
+        // Check if all answers are correct
+        if (correctCount === gameData.words.length) {
+            setTimeout(() => {
+                alert(`Congratulations! The theme is: ${gameData.theme}`);
+            }, 200);
+        }
+    } else {
+        input.style.borderColor = '#dc3545'; // Red for incorrect
+        input.style.backgroundColor = '#ffeaea';
+    }
+}
+
+function showHint(clue) {
+    alert(`Hint: ${clue}`);
+}
+
+window.onload = loadGame;
+
+    </script>
+
+</body>
+
+</html>

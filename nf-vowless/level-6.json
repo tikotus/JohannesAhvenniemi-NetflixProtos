@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Black and white",
+    "words": [
+        {
+            "word": "ZBR",
+            "clue": "Herding stripes",
+            "answer": "ZEBRA"
+        },
+        {
+            "word": "PND",
+            "clue": "Dressed for bamboo dinner",
+            "answer": "PANDA"
+        },
+        {
+            "word": "PN",
+            "clue": "Harmony of hammers and strings",
+            "answer": "PIANO"
+        },
+        {
+            "word": "PNGN",
+            "clue": "More waddle than wings",
+            "answer": "PENGUIN"
+        },
+        {
+            "word": "DLMTN",
+            "clue": "Easy to spot",
+            "answer": "DALMATIAN"
+        }
+    ],
+    "fakes": [
+        "AIE"
+    ]
+}

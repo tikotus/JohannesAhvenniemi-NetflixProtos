@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Flower names",
+    "words": [
+        {
+            "word": "RS",
+            "clue": "For Valentine",
+            "answer": "ROSE"
+        },
+        {
+            "word": "VLT",
+            "clue": "Feeling blue",
+            "answer": "VIOLET"
+        },
+        {
+            "word": "JSMN",
+            "clue": "Princess in bloom",
+            "answer": "JASMINE"
+        },
+        {
+            "word": "LL",
+            "clue": "Of the valley",
+            "answer": "LILY"
+        },
+        {
+            "word": "HTHR",
+            "clue": "Fields of purple",
+            "answer": "HEATHER"
+        }
+    ],
+    "fakes": [
+        "UEE"
+    ]
+}

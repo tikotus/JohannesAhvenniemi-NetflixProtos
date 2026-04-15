@@ -1,0 +1,35 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Furniture",
+    "words": [
+        {
+            "word": "STL",
+            "clue": "Humble seat",
+            "answer": "STOOL"
+        },
+        {
+            "word": "TBL",
+            "clue": "Stakes are on it",
+            "answer": "TABLE"
+        },
+        {
+            "word": "CCH",
+            "clue": "Place for potatoes",
+            "answer": "COUCH"
+        },
+        {
+            "word": "RCLNR",
+            "clue": "For lazy boys",
+            "answer": "RECLINER"
+        },
+        {
+            "word": "WRDRB",
+            "clue": "Full of difficult choices",
+            "answer": "WARDROBE"
+        }
+    ],
+    "fakes": [
+        "UIU"
+    ]
+}

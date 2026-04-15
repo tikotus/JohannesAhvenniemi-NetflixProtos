@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowless</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .centered-div {
+            text-align: center;
+            padding: 25px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .centered-div p {
+            margin-bottom: 5px;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #333;
+            text-align: left;
+        }
+
+        h1 {
+            margin-bottom:20px;
+            font-size: 20px;
+        }
+
+        .play-button {
+            margin-top:20px;
+            padding: 20px 40px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #0797E8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .play-button:hover {
+            background-color: #056bb3;
+        }
+    </style>
+
+
+    <script>
+        let newUrl = undefined;
+        // Function to parse URL arguments
+        function getUrlArgsTest() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('test') || "ABC";
+        }
+        function getUrlArgsNumber() {
+            try
+            {
+                const urlParams = new URLSearchParams(window.location.search);
+                return parseInt(urlParams.get('number')) || 1;
+            }
+            catch (e) {
+                return 1;
+            }
+        }
+        function getUrlArgsLevels() {
+            try
+            {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('levels') || "123";
+            }
+            catch (e) {
+                return null;
+            }
+        }
+
+        // Function to redirect based on the first letter of the 'test' argument
+        function redirectBasedOnTestArg() {
+            let testArg = getUrlArgsTest();
+            let numberArg = getUrlArgsNumber();
+            let levelsArg = getUrlArgsLevels();
+
+            const firstLetter = testArg.charAt(0);
+            const level = levelsArg.charAt(0);
+            console.log("Level: " + level)
+            const remainingArgs = testArg.slice(1);
+            const remainingLevels = levelsArg.slice(1);
+            let redirectUrl = '';
+            const descriptionContainer = document.getElementById("description");
+            const headerContainer = document.getElementById("header");
+            headerContainer.innerHTML = `Welcome to Vwless<br />Variant ${firstLetter}!`
+            switch (firstLetter) {
+                case 'A':
+                    descriptionContainer.innerHTML = `
+<p>You are going to guess 5 words missing their vowels.</p>
+<p>Type your guess in the corresponding boxes.</p>
+<p>Hit enter!</p>
+<p>The box will turn green or red depending on if you guessed it right!</p>
+<p>Press the “?” box to reveal 1 vowel for each click.</p>
+<p>Upon entering all of the words correctly, you will be told what the theme of this set is!</p>`;
+                    redirectUrl = 'index-keyboard.html';
+                    break;
+                case 'B':
+                    descriptionContainer.innerHTML = `<p>You are going to guess 5 words missing their vowels.<p>
+<p>Drag the vowels at the bottom to where they fit in the string of consonants.<p>
+<p>There is no limit to the number of times a given vowel can be used. Maybe you won’t have to use all of them!<p>
+<p>The box will turn green or red depending on if you guessed it right!<p>
+<p>Press the “?” box to reveal 1 vowel for each click.<p>
+<p>Upon entering all of the words correctly, you will be told what the theme of this set is!<p>`;
+                    redirectUrl = 'index-drag-n-drop.html';
+                    break;
+                case 'C':
+                    descriptionContainer.innerHTML = `<p>You are going to guess 5 words missing their vowels.</p>
+<p>For each word, you are given a string of vowels. Your goal is to pair each string of consonants with the right string of vowels.</p>
+<p>The box will turn green or red depending on if you guessed it right!</p>
+<p>Press the “?” box to reveal 1 vowel for each click.</p>
+<p>Upon entering all of the words correctly, you will be told what the theme of this set is!</p>`;
+                    redirectUrl = 'index-boxes.html';
+                    break;
+                default:
+                    console.warn('Invalid letter in test argument:', firstLetter);
+                    return; // Exit without redirecting
+            }
+
+            // Construct new URL with updated 'test' argument
+            newUrl = `${redirectUrl}?test=${remainingArgs}&source=level-${level}.json&levels=${remainingLevels}&number=${numberArg}.json`;
+            document.getElementById("play").onclick = () => {
+                window.location.href = newUrl;
+            }
+
+            // Redirect to the new URL
+            // window.location.href = newUrl;
+        }
+
+        // Execute the redirection logic on page load
+        window.onload = redirectBasedOnTestArg;
+    </script>
+</head>
+<body>
+    <div class="centered-div">
+        <h1 id="header">Vowless A</h1>
+        <p id="description">In Voweless, the words are missing all the vowels. Guess the words based on the hints and write them in the text fields.</p>
+        <button class="play-button" id="play">Play</button>
+    </div>
+</body>
+</html>

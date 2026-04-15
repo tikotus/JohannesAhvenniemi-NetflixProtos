@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Things That Make Us Feel",
+    "words": [
+        {
+            "word": "PHR",
+            "clue": "Pure bliss.",
+            "answer": "EUPHORIA"
+        },
+        {
+            "word": "NT",
+            "clue": "Togetherness and warmth.",
+            "answer": "UNITY"
+        },
+        {
+            "word": "CSTS",
+            "clue": "Brief, intense joy.",
+            "answer": "ECSTASY"
+        },
+        {
+            "word": "RVR",
+            "clue": "A waking dream.",
+            "answer": "REVERIE"
+        },
+        {
+            "word": "LG",
+            "clue": "Longing and nostalgia.",
+            "answer": "ELEGY"
+        }
+    ]
+}

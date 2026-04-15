@@ -1,0 +1,22 @@
+{
+  "name": "ribbon",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "prettier": "^3.3.3",
+    "typescript": "^5.5.4",
+    "vite": "^7.1.7"
+  },
+  "dependencies": {
+    "@pixi/sound": "^6.0.0",
+    "pixi-filters": "^6.1.5",
+    "pixi.js": "^8.13.2"
+  }
+}

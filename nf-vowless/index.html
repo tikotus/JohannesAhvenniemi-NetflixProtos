@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vowless</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+
+        .centered-div {
+            text-align: center;
+            padding: 25px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            width: 90%;
+        }
+
+        .centered-div p {
+            margin-bottom: 5px;
+            margin-top: 15px;
+            font-size: 18px;
+            color: #333;
+            text-align: left;
+        }
+
+        h1 {
+            margin-bottom:20px;
+            font-size: 20px;
+        }
+
+        .play-button {
+            margin-top:20px;
+            padding: 20px 40px;
+            font-size: 18px;
+            color: #fff;
+            background-color: #0797E8;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .play-button:hover {
+            background-color: #056bb3;
+        }
+    </style>
+
+
+    <script>
+        let newUrl = undefined;
+        // Function to parse URL arguments
+        function getUrlArgsTest() {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get('test') || "ABC";
+        }
+        function getUrlArgsNumber() {
+            try
+            {
+                const urlParams = new URLSearchParams(window.location.search);
+                return parseInt(urlParams.get('number')) || 1;
+            }
+            catch (e) {
+                return 1;
+            }
+        }
+        function getUrlArgsLevels() {
+            try
+            {
+                const urlParams = new URLSearchParams(window.location.search);
+                return (urlParams.get('levels') || "18,19").split(",");
+            }
+            catch (e) {
+                return null;
+            }
+        }
+
+        // Function to redirect based on the first letter of the 'test' argument
+        function redirectBasedOnTestArg() {
+            let testArg = getUrlArgsTest();
+            let numberArg = getUrlArgsNumber();
+            let levelsArg = getUrlArgsLevels();
+
+            const firstLetter = testArg.charAt(0);
+            const level = levelsArg[0];
+            console.log("Level: " + level)
+            console.log()
+            let remainingLevels = [...levelsArg]
+            remainingLevels.shift()
+            remainingLevels = remainingLevels.join(",");
+            let redirectUrl = '';
+            const descriptionContainer = document.getElementById("description");
+            const headerContainer = document.getElementById("header");
+            headerContainer.innerHTML = `Welcome to Vwless<br />Variant ${firstLetter}!`
+            redirectUrl = 'index-keyboard.html';
+            // Construct new URL with updated 'test' argument
+            newUrl = `${redirectUrl}?source=level-${level}.json&test=AAA&levels=${remainingLevels}&number=${numberArg}.json`;
+            console.log(newUrl)
+            window.location.href = newUrl;
+
+            // Redirect to the new URL
+            // window.location.href = newUrl;
+        }
+
+        // Execute the redirection logic on page load
+        window.onload = redirectBasedOnTestArg;
+    </script>
+</head>
+<body>
+    <div class="centered-div">
+        <h1 id="header">Vowless A</h1>
+        <p id="description">In Voweless, the words are missing all the vowels. Guess the words based on the hints and write them in the text fields.</p>
+        <button class="play-button" id="play">Play</button>
+    </div>
+</body>
+</html>

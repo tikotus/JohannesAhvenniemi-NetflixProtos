@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Form Design</title>
+  <style>
+    html {
+      height: 450px;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f9f9f9;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      margin: 0;
+    }
+
+    .container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      width: 350px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+    }
+
+    .form-row .consonants {
+      font-weight: bold;
+      text-transform: uppercase;
+      margin-right: 10px;
+    }
+
+    .form-row .hint {
+      color: #555;
+      font-size: 0.9em;
+      text-align: right;
+    }
+
+    .form-input {
+      display: flex;
+      width: 100%;
+      align-items: center;
+    }
+
+    .form-input input {
+      flex: 1;
+      padding: 0px 5px 0px 5px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 20px;
+      height:35px;
+      box-sizing: border-box;
+    }
+
+    .form-input button {
+      width: 35px;
+      height: 35px;
+      background-color: #0797E8;
+      color: #F9F9F9;
+      border: none;
+      font-weight: bold;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    .form-input button:hover {
+      background-color: #1677b0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">WK</div>
+        <div class="hint">It repeats every seven days</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="wk" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">BRTHD</div>
+        <div class="hint">Have a happy one</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="brthd" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">HRGLSS</div>
+        <div class="hint">It's in your hands but slips away</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="hrglss" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">TM</div>
+        <div class="hint">It waits for no one</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="tm" />
+        <button>?</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <div class="form-row">
+        <div class="consonants">SNST</div>
+        <div class="hint">A start and an end</div>
+      </div>
+      <div class="form-input">
+        <input type="text" id="snst" />
+        <button>?</button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

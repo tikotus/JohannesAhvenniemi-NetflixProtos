@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Vowless Words!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .game-container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 400px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        .theme {
+            text-align: center;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .word-hint {
+            margin-bottom: 15px;
+        }
+
+        .word-hint label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-hint-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-hint-container input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-hint-container input.correct {
+            border-color: #28a745;
+            background-color: #eaffea;
+        }
+
+        .input-hint-container input.wrong {
+            border-color: #dc3545;
+            background-color: #ffeaea;
+        }
+
+        .hint-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .hint-btn {
+            padding: 8px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hint-btn.pressed {
+            background-color: #6c757d;
+            /* cursor: not-allowed; */
+            cursor: default;
+        }
+
+        .hint-btn:hover:not(.pressed) {
+            background-color: #0056b3;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .vowel-highlight {
+            color: #007bff;
+        }
+
+        label {
+            font-family: monospace, monospace;
+        }
+
+        span.count {
+            font-size: 14px;
+            color: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container" id="game-container">
+        <h1 id="game-title">Guess the Vowless Words!</h1>
+
+        <div id="theme-container" class="theme"></div>
+
+        <div id="words-container"></div>
+
+        <button class="submit-btn" onclick="checkAnswers()">Submit</button>
+    </div>
+
+    <script>
+        let gameData = {};
+
+        function getURLParameter(name) {
+            return new URLSearchParams(window.location.search).get(name);
+        }
+
+        function loadGame() {
+            const sourceUrl = getURLParameter('source') || "default-level.json";
+
+            if (sourceUrl) {
+                fetch(sourceUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        gameData = data;
+                        renderGame();
+                    })
+                    .catch(error => {
+                        gameData = JSON.parse(`{
+                            "title": "Guess the Vowless Words!",
+                            "type": "std",
+                            "theme": "Mythical Creatures",
+                            "words": [
+                                {
+                                    "word": "NCRN",
+                                    "clue": "One horn, endless tales.",
+                                    "answer": "UNICORN"
+                                },
+                                {
+                                    "word": "PHNX",
+                                    "clue": "Born again in flames.",
+                                    "answer": "PHOENIX"
+                                },
+                                {
+                                    "word": "DRGN",
+                                    "clue": "Scaled terror of the skies.",
+                                    "answer": "DRAGON"
+                                },
+                                {
+                                    "word": "MRMD",
+                                    "clue": "Where sea meets song.",
+                                    "answer": "MERMAID"
+                                },
+                                {
+                                    "word": "PGSS",
+                                    "clue": "Wings from Olympus.",
+                                    "answer": "PEGASUS"
+                                }
+                            ]
+                        }`);
+                        renderGame();
+                    });
+            }
+        }
+
+        function renderGame() {
+            document.getElementById("game-title").textContent = gameData.title;
+
+            const themeContainer = document.getElementById("theme-container");
+            const wordsContainer = document.getElementById("words-container");
+            wordsContainer.innerHTML = '';
+
+            const isRevealType = gameData.type === 'rev_clues' || gameData.type === 'rev_no_clues' || gameData.type == "spec";
+
+            if (isRevealType) {
+                themeContainer.textContent = `Theme: ${gameData.theme}`;
+                themeContainer.style.display = 'block';
+            } else {
+                themeContainer.style.display = 'none';
+            }
+
+            const displayClues = gameData.type === 'std' || gameData.type === 'rev_clues';
+
+            gameData.words.forEach((word, index) => {
+                const vowelMatches = word.answer.matchAll(/[aeiou]/gi);
+                const vowels = Array.from(vowelMatches).map(v => [v.index, v[0]]);
+                const revealedVowels = [];
+                const wordHint = document.createElement('div');
+                let arePositionsRevealed = false;
+                let isCountRevealed = false;
+                wordHint.classList.add('word-hint');
+
+                const label = document.createElement('label');
+                label.setAttribute('for', `word${index}`);
+                function renderWord()
+                {
+                    revealedWord = word.answer.replace(/[`´' ]/gi, '');
+                    revealedWord = revealedWord.replace(/[aeiou]/gi, '_');
+                    for (let [index, vowel] of revealedVowels) {
+                        revealedWord = revealedWord.substring(0, index) + `<span class="vowel-highlight">${vowel}</span>` + revealedWord.substring(index + 1);
+                    }
+                    if (!arePositionsRevealed)
+                    {
+                        revealedWord = revealedWord.replaceAll("_", "")
+                    }
+                    label.innerHTML = revealedWord + (displayClues && word.clue ? `: ${word.clue}` : '');
+                    if (isCountRevealed)
+                    {
+                        label.innerHTML = label.innerHTML + `<span class="count"> ${word.answer.match(/[aeiou]/gi)?.length || 0} vowels</span>`
+                    }
+                }
+                renderWord();
+
+                const inputHintContainer = document.createElement('div');
+                inputHintContainer.classList.add('input-hint-container');
+
+                const input = document.createElement('input');
+                input.setAttribute('type', 'text');
+                input.setAttribute('id', `word${index}`);
+                input.setAttribute('placeholder', 'Your answer...');
+
+                inputHintContainer.appendChild(input);
+
+                const hintButtons = document.createElement('div');
+                hintButtons.classList.add('hint-buttons');
+
+
+                const hintBtn1 = document.createElement('button');
+                hintBtn1.classList.add('hint-btn');
+                hintBtn1.innerHTML = '#';
+                hintBtn1.onclick = function () {
+                    hintBtn1.classList.add('pressed');
+                    hintBtn1.disabled = true;
+                    isCountRevealed = true;
+                    // hintBtn1.textContent = word.answer.match(/[aeiou]/gi)?.length || 0;
+                    renderWord()
+                };
+
+                const hintBtn2 = document.createElement('button');
+                hintBtn2.classList.add('hint-btn');
+                hintBtn2.innerHTML = '_';
+                hintBtn2.onclick = function () {
+                    hintBtn2.classList.add('pressed');
+                    hintBtn2.disabled = true;
+                    arePositionsRevealed = true;
+                    renderWord();
+                };
+
+                const hintBtn3 = document.createElement('button');
+                hintBtn3.classList.add('hint-btn');
+                hintBtn3.innerHTML = '?';
+                hintBtn3.onclick = function () {
+
+                    if (vowels.length > 0) {
+                        const lastVowelPair = vowels.pop();
+                        revealedVowels.push(lastVowelPair);
+                        renderWord();
+                    }
+                };
+
+                hintButtons.appendChild(hintBtn1);
+                hintButtons.appendChild(hintBtn2);
+                hintButtons.appendChild(hintBtn3);
+                inputHintContainer.appendChild(hintButtons);
+
+                wordHint.appendChild(label);
+                wordHint.appendChild(inputHintContainer);
+
+                wordsContainer.appendChild(wordHint);
+            });
+        }
+
+        function checkAnswers() {
+            let allCorrect = true;
+
+            gameData.words.forEach((word, index) => {
+                const inputElement = document.getElementById(`word${index}`);
+                const userAnswer = inputElement.value.toLowerCase().replace(/[^a-z0-9]/g, '');
+                const correctAnswer = word.answer.toLowerCase().replace(/[^a-z0-9]/g, '');
+
+                if (userAnswer === correctAnswer) {
+                    inputElement.classList.add("correct");
+                    inputElement.classList.remove("wrong");
+                } else {
+                    inputElement.classList.add("wrong");
+                    inputElement.classList.remove("correct");
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect && (gameData.type === 'std')) {
+                alert(`Congratulations! The hidden theme is: ${gameData.theme}`);
+            }
+        }
+
+        window.onload = loadGame;
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,89 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 3px;
+  width: 100%;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background-color: #FBF3EC;
+  display: flex;
+  justify-content: center;
+  color: #121E46;
+}
+
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+}
+
+.word-array {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background-color: #FBF3EC;
+  padding: 10px 5px 10px 5px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 3fr 7fr auto;
+  gap: 5px;
+  color: #121E46;
+}
+
+.col {
+  border-radius: 4px;
+}
+
+.col-1 {
+  text-transform: uppercase;
+}
+
+.col-3 {
+  width: 90px;
+}
+
+input {
+  width:100%;
+  text-transform: inherit;
+  padding:8px;
+  border-radius: 5px;
+  border:1px solid #A2B4C2;
+  background-color: #FCFBFD;
+  color: #121E46;
+}
+
+input:focus {
+  background-color: #F6E1CE;
+}
+
+.obj {
+  margin:1px;
+}
+
+button {
+  padding:9px;
+  background-color: #B4D4DE;
+  border: 0px;
+  border-radius: 5px;
+  margin:1px;
+  box-shadow: 0px 1.5px 0px #74949F;
+}
+
+button:hover {
+  filter:brightness(104%)
+}
+
+button:active {
+  filter:brightness(90%)
+}
+
+.btn {
+  margin:auto;
+  display: block;
+}
+
+.paste {
+  background-color: #c5d5e1;
+}

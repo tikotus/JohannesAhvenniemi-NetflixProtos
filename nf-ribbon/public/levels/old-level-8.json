@@ -1,0 +1,8 @@
+{
+    "id":"level-4",
+    "width":4,
+    "height":5,
+    "numberLocations":[19, 11, 6, 3, 18, 13, 5],
+    "word":"netflix",
+    "fences":[]
+}

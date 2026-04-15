@@ -1,0 +1,17 @@
+{
+    "id": "level-1",
+    "width": 3,
+    "height": 3,
+    "startIndex": 0,
+    "endIndex": 8,
+    "numbers": [
+        {
+            "index": 6,
+            "count": 1
+        },
+        {
+            "index": 9,
+            "count": 3
+        }
+    ]
+}

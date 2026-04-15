@@ -1,0 +1,212 @@
+[
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "Fictional Creatures",
+        "words": [
+            {
+                "word": "DRGN",
+                "clue": "Scales and fiery breath",
+                "answer": "DRAGON"
+            },
+            {
+                "word": "GNM",
+                "clue": "Tends to the garden",
+                "answer": "GNOME"
+            },
+            {
+                "word": "VMPR",
+                "clue": "Prefers the shade",
+                "answer": "VAMPIRE"
+            },
+            {
+                "word": "BGFT",
+                "clue": "Not the most photogenic",
+                "answer": "BIGFOOT"
+            },
+            {
+                "word": "PHNX",
+                "clue": "Born of fire",
+                "answer": "PHOENIX"
+            }
+        ],
+        "fakes": [
+            "AAO"
+        ]
+    },
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "Flower names",
+        "words": [
+            {
+                "word": "RS",
+                "clue": "For Valentine",
+                "answer": "ROSE"
+            },
+            {
+                "word": "VLT",
+                "clue": "Feeling blue",
+                "answer": "VIOLET"
+            },
+            {
+                "word": "JSMN",
+                "clue": "Princess in bloom",
+                "answer": "JASMINE"
+            },
+            {
+                "word": "LL",
+                "clue": "Of the valley",
+                "answer": "LILY"
+            },
+            {
+                "word": "HTHR",
+                "clue": "Fields of purple",
+                "answer": "HEATHER"
+            }
+        ],
+        "fakes": [
+            "UEE"
+        ]
+    },
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "In the morning",
+        "words": [
+            {
+                "word": "CFF",
+                "clue": "Bean brew",
+                "answer": "COFFEE"
+            },
+            {
+                "word": "TST",
+                "clue": "Under the marmelade",
+                "answer": "TOAST"
+            },
+            {
+                "word": "SNRS",
+                "clue": "Blinding light",
+                "answer": "SUNRISE"
+            },
+            {
+                "word": "JC",
+                "clue": "Vitamins in a squeeze",
+                "answer": "JUICE"
+            },
+            {
+                "word": "RSTR",
+                "clue": "Avian alarm clock",
+                "answer": "ROOSTER"
+            }
+        ],
+        "fakes": [
+            "EOA"
+        ]
+    },
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "Furniture",
+        "words": [
+            {
+                "word": "STL",
+                "clue": "Humble seat",
+                "answer": "STOOL"
+            },
+            {
+                "word": "TBL",
+                "clue": "Stakes are on it",
+                "answer": "TABLE"
+            },
+            {
+                "word": "CCH",
+                "clue": "Place for potatoes",
+                "answer": "COUCH"
+            },
+            {
+                "word": "RCLNR",
+                "clue": "For lazy boys",
+                "answer": "RECLINER"
+            },
+            {
+                "word": "WRDRB",
+                "clue": "Full of difficult choices",
+                "answer": "WARDROBE"
+            }
+        ],
+        "fakes": [
+            "UIU"
+        ]
+    },
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "Famous Landmarks",
+        "words": [
+            {
+                "word": "PRMD",
+                "clue": "Triangular tomb",
+                "answer": "PYRAMID"
+            },
+            {
+                "word": "FFLTWR",
+                "clue": "Iron giant of romance",
+                "answer": "EIFFEL TOWER"
+            },
+            {
+                "word": "BGBN",
+                "clue": "Always on time",
+                "answer": "BIG BEN"
+            },
+            {
+                "word": "CLSSM",
+                "clue": "Bread and games",
+                "answer": "COLOSSEUM"
+            },
+            {
+                "word": "TJMHL",
+                "clue": "Marble ode to love",
+                "answer": "TAJ MAHAL"
+            }
+        ],
+        "fakes": [
+            "AOU"
+        ]
+    },
+    {
+        "title": "Guess the Vowless Words!",
+        "type": "std",
+        "theme": "Black and white",
+        "words": [
+            {
+                "word": "ZBR",
+                "clue": "Herding stripes",
+                "answer": "ZEBRA"
+            },
+            {
+                "word": "PND",
+                "clue": "Dressed for bamboo dinner",
+                "answer": "PANDA"
+            },
+            {
+                "word": "PN",
+                "clue": "Harmony of hammers and strings",
+                "answer": "PIANO"
+            },
+            {
+                "word": "PNGN",
+                "clue": "More waddle than wings",
+                "answer": "PENGUIN"
+            },
+            {
+                "word": "DLMTN",
+                "clue": "Easy to spot",
+                "answer": "DALMATIAN"
+            }
+        ],
+        "fakes": [
+            "AIE"
+        ]
+    }
+]

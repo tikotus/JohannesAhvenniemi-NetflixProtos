@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guess the Vowless Words!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            margin: 0;
+        }
+
+        .game-container {
+            background-color: #ffffff;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 90%;
+            height: 70vh;
+            margin-top: 20px;
+            max-width: 400px;
+            box-sizing: border-box;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            font-size: 20px;
+            display: none;
+        }
+
+        .theme {
+            text-align: center;
+            font-weight: bold;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .word-hint {
+            margin-bottom: 15px;
+        }
+
+        .word-hint label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .input-hint-container {
+            display: flex;
+            gap: 10px;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .input-hint-container input {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-hint-container .input.correct {
+            border-color: #28a745;
+            background-color: #eaffea;
+        }
+
+        .input-hint-container .input.wrong {
+            border-color: #dc3545;
+            background-color: #ffeaea;
+        }
+
+        .input {
+            display: inline-block;
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 80%;
+            /* Set width as per your needs */
+            box-sizing: border-box;
+            font-size: 16px;
+            color: #333;
+            background-color: #fff;
+            cursor: text;
+        }
+
+        .input:focus,
+        .input.focused {
+            border-color: #66afe9;
+            outline: none;
+            box-shadow: 0 0 3px rgba(102, 175, 233, 0.6);
+        }
+
+        /* Placeholder style */
+        .input.empty::before {
+            content: attr(placeholder);
+            color: #aaa;
+        }
+
+
+        .hint-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .hint-btn {
+            padding: 8px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .hint-btn.pressed {
+            background-color: #6c757d;
+            cursor: default;
+        }
+
+        .hint-btn:hover:not(.pressed) {
+            background-color: #0056b3;
+        }
+
+        .submit-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            margin-top: 20px;
+        }
+
+        #submit {
+            background-color: #13b17a;
+            width: 50px;
+        }
+
+        #undo {
+            background-color: #ff5100;
+        }
+
+        #space {
+            width: 70px;
+        }
+
+        .submit-btn:hover {
+            background-color: #0056b3;
+        }
+
+        .virtual-keyboard {
+            padding: 0px;
+            flex-direction: column;
+            display: inline-flex;
+            margin: auto;
+        }
+
+        .keyboard-button {
+            font-size: 17px;
+            padding: 10px;
+            margin: 1px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            width: 15px;
+            height: 25px;
+            box-sizing: content-box;
+        }
+
+        .keyboard-button:hover {
+            background-color: #106dd0;
+        }
+
+
+        .letters-row {
+            display: flex;
+            flex-direction: row;
+            width: 100%;
+            margin: auto;
+            justify-content: center;
+            /* margin-top:5px; */
+        }
+
+        .consonant-row .keyboard-button {
+            background-color: #eb8b05;
+            align-self: stretch;
+            width: 100%;
+            color: #ffffff88;
+            font-weight: 200;
+            letter-spacing: 2px;
+            /* margin-top:5px; */
+        }
+
+        .consonant-row .keyboard-button:hover {
+            background-color: #d67d00;
+        }
+
+        span.highlight {
+            font-weight: bolder;
+            color: #ffffffff;
+            font-size: 120%;
+        }
+
+        span.submit {
+            font-weight: 200;
+            color: #ffffffff;
+            font-size: 100%;
+        }
+
+        .keyboard-button:disabled {
+            background-color: #e0a95a;
+            cursor: default;
+        }
+
+        .keyboard-row {
+            display: flex;
+            justify-content: center;
+            align-self: stretch;
+
+            /* Center buttons within each row */
+            /* width: 100%; */
+            /* Optional: Makes rows span full width */
+        }
+
+        .keyboard-button.disabled {
+            background-color: #ccc;
+            color: #777;
+            cursor: not-allowed;
+        }
+
+        #keyboard-container {
+            height: 150px;
+            width: 100vw;
+            position: fixed;
+            bottom: 0px;
+            left: 0px;
+            background-color: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="game-container" id="game-container">
+        <h1 id="game-title">Guess the Vowless Words!</h1>
+
+        <div id="theme-container" class="theme"></div>
+
+        <div id="words-container"></div>
+
+        <div id="keyboard-container"></div>
+    </div>
+
+    <script>
+        let gameData = {};
+        let activeInput = null;
+        let correctCount = 0;
+
+        function getURLParameter(name) {
+            return new URLSearchParams(window.location.search).get(name);
+        }
+
+        function loadGame() {
+            const sourceUrl = getURLParameter('source') || "default-level.json";
+
+            if (sourceUrl) {
+                fetch(sourceUrl)
+                    .then(response => response.json())
+                    .then(data => {
+                        gameData = data;
+                        renderGame();
+                    })
+                    .catch(error => {
+                        gameData = JSON.parse(`{
+                            "title": "Guess the Vowless Words!",
+                            "type": "std",
+                            "theme": "Mythical Creatures",
+                            "words": [
+                                {
+                                    "word": "NCRN",
+                                    "clue": "One horn, endless tales.",
+                                    "answer": "UNICORN"
+                                },
+                                {
+                                    "word": "PHNX",
+                                    "clue": "Born again in flames.",
+                                    "answer": "PHOENIX"
+                                },
+                                {
+                                    "word": "DRGN",
+                                    "clue": "Scaled terror of the skies.",
+                                    "answer": "DRAGON"
+                                },
+                                {
+                                    "word": "MRMD",
+                                    "clue": "Where sea meets song.",
+                                    "answer": "MERMAID"
+                                },
+                                {
+                                    "word": "PGSS",
+                                    "clue": "Wings from Olympus.",
+                                    "answer": "PEGASUS"
+                                }
+                            ]
+                        }`);
+                        renderGame();
+                    });
+            }
+        }
+
+        function renderGame() {
+            document.getElementById("game-title").textContent = gameData.title;
+
+            const themeContainer = document.getElementById("theme-container");
+            const wordsContainer = document.getElementById("words-container");
+            wordsContainer.innerHTML = '';
+
+            if (gameData.theme) {
+                // themeContainer.textContent = `Theme: ${gameData.theme}`;
+                themeContainer.textContent = `Guess the Vowless Words!`;
+                themeContainer.style.display = 'block';
+            } else {
+                themeContainer.style.display = 'none';
+            }
+
+            gameData.words.forEach((word, index) => {
+                const wordHint = document.createElement('div');
+                wordHint.classList.add('word-hint');
+
+                const label = document.createElement('label');
+                label.textContent = `${word.word}: ${word.clue}`;
+                label.setAttribute('for', `word${index}`);
+
+                const inputHintContainer = document.createElement('div');
+                inputHintContainer.classList.add('input-hint-container');
+
+                const input = document.createElement('div');
+                input.tabIndex = index;
+                input.classList.add("input");
+                input.classList.add("empty")
+                input.setAttribute('type', 'text');
+                input.setAttribute('id', `word${index}`);
+                input.setAttribute('placeholder', 'Your answer...');
+
+                const keyboard = createKeyboard(input, word.word, index);
+
+                input.addEventListener('blur', () => {
+                    keyboard.parentNode.style.display = "none";
+                })
+
+                inputHintContainer.appendChild(input);
+
+
+                wordHint.appendChild(label);
+                wordHint.appendChild(inputHintContainer);
+
+                wordsContainer.appendChild(wordHint);
+            });
+        }
+
+        function createKeyboard(input, word, index) {
+            const consonants = Array.from(word.replace(/[AEIOU]/gi, '').split(''));
+            const keyboard = document.createElement('div');
+            keyboard.classList.add('virtual-keyboard');
+            const letterButtons = document.createElement('div');
+            letterButtons.classList.add('letters-row');
+            keyboard.appendChild(letterButtons);
+            let isDone = false;
+            const vowels = ['A', 'E', 'I', 'O', 'U', 'Y'];
+            // const consonants = ['N', 'C', 'R']; // Sample consonants for demonstration
+
+            function handleLetterButtonEvent(e, letter) {
+                insertLetter(letter);
+                e.preventDefault();
+            }
+
+            const consonantButtons = []
+            function enableCurrentConsonant() {
+                let enteredWord = input.innerHTML;
+                let html = "";
+                let isFirstHighlighted = false;
+                for (let consonant of consonants) {
+                    if (!isFirstHighlighted) {
+                        let found = false;
+                        for (let letterIndex = 0; letterIndex < enteredWord.length; ++letterIndex) {
+                            if (enteredWord.charAt(letterIndex) == consonant) {
+                                enteredWord = enteredWord.substr(letterIndex + 1);
+                                found = true;
+                                break;
+                            }
+                        }
+                        if (found == false) {
+                            html += `<span class="highlight">${consonant}</span>`
+                            isFirstHighlighted = true;
+                            consonantButton.onclick = (e) => handleLetterButtonEvent(e, consonant)
+                        }
+                        else {
+                            html += `${consonant}`
+                        }
+                    }
+                    else {
+                        html += `${consonant}`
+                    }
+                }
+                if (!isFirstHighlighted) { // The word must be finished then
+                    consonantButtons[0].innerHTML = `<span class="submit">SUBMIT</span>`
+                    consonantButton.onclick = (e) => {
+                        if (checkAnswer(index)) {
+                            isDone = true;
+                            input.blur();
+                            input.onfocus = undefined;
+                            ++correctCount;
+                            if (correctCount == gameData.words.length && gameData.theme) {
+                                alert(`Congratulations! The theme is: ${gameData.theme}`);
+                            }
+                        }
+                    }
+                }
+                else {
+                    consonantButtons[0].innerHTML = html;
+                    console.log(consonantButtons[0])
+                }
+                /*
+                consonantButtons.forEach(([consonant, button]) => {button.disabled = true; button.style.display = "none"});
+                for (let buttonIndex = 0; buttonIndex < consonantButtons.length; ++buttonIndex) {
+                    let [consonant, button] = consonantButtons[buttonIndex];
+                    let found = false;
+                    for (let letterIndex = 0; letterIndex < enteredWord.length; ++letterIndex) {
+                        if (enteredWord.charAt(letterIndex) == consonant) {
+                            enteredWord = enteredWord.substr(letterIndex + 1);
+                            found = true;
+                            break;
+                        }
+                    }
+                    if (found == false) {
+                        button.disabled = false;
+                        button.style.display = null;
+                        break;
+                    }
+                    else {
+                        button.disabled = true;
+                        button.style.display = "none";
+                    }
+                }
+                */
+            }
+
+            const consonantRow = document.createElement('div')
+            consonantRow.classList.add("keyboard-row");
+            consonantRow.classList.add("consonant-row");
+
+            /*
+            consonants.forEach(consonant => {
+                const button = document.createElement('button');
+                button.textContent = consonant;
+                button.classList.add('keyboard-button');
+                // button.ontouchstart = e => e.preventDefault();
+                button.onmousedown = e => e.preventDefault();
+                button.onclick = (e) => handleLetterButtonEvent(e, consonant)
+                consonantRow.appendChild(button);
+                consonantButtons.push([consonant, button])
+            });
+            */
+            const consonantButton = document.createElement('button');
+            // consonantButton.textContent = "NCRN";
+            consonantButton.classList.add('keyboard-button');
+            consonantButton.onmousedown = e => e.preventDefault();
+            consonantRow.appendChild(consonantButton);
+            consonantButtons.push(consonantButton)
+
+            enableCurrentConsonant();
+
+
+            const vowelRow = document.createElement('div')
+            vowelRow.className = "keyboard-row";
+            keyboard.appendChild(vowelRow)
+            vowels.forEach(vowel => {
+                const button = document.createElement('button');
+                button.textContent = vowel;
+                button.classList.add('keyboard-button');
+                // button.ontouchstart = e => e.preventDefault();
+                button.onmousedown = e => e.preventDefault();
+                button.onclick = (e) => handleLetterButtonEvent(e, vowel);
+                vowelRow.appendChild(button);
+            });
+
+            const controlRow = document.createElement('div')
+            controlRow.className = "keyboard-row";
+            keyboard.appendChild(controlRow)
+            function addControlButton(name, fn, id, parent) {
+                const button = document.createElement('button');
+                button.textContent = name;
+                button.classList.add('keyboard-button');
+                button.id = id;
+                // button.ontouchstart = e => e.preventDefault();
+                button.onmousedown = e => e.preventDefault();
+                button.onclick = (e) => {
+                    e.preventDefault();
+                    fn();
+                }
+                parent.appendChild(button);
+            }
+            /*
+            addControlButton("submit", () => {
+                if (checkAnswer(index)) {
+                    isDone = true;
+                    input.blur();
+                    input.onfocus = undefined;
+                    ++correctCount;
+                    if (correctCount == gameData.words.length && gameData.theme) {
+                        alert(`Congratulations! The theme is: ${gameData.theme}`);
+                    }
+                }
+            }, "submit");
+            */
+            // addControlButton("space", () => { insertLetter(" ") }, "space");
+            addControlButton("<=", removeLetter, "undo", vowelRow);
+
+            function insertLetter(letter) {
+                input.classList.remove("empty")
+                input.innerHTML += letter;
+                enableCurrentConsonant();
+            }
+
+            function removeLetter() {
+                input.innerHTML = input.innerHTML.substr(0, input.innerHTML.length - 1);
+                if (input.innerHTML.length == 0) {
+                    input.classList.add("empty")
+                }
+                enableCurrentConsonant();
+            }
+
+            keyboard.appendChild(consonantRow)
+
+
+            // inputHintContainer.appendChild(keyboard);
+            input.onfocus = () => {
+                showKeyboard(keyboard);
+                activeInput = input;
+            }
+
+            return keyboard;
+        }
+
+        const keyboardContainer = document.getElementById('keyboard-container');
+        keyboardContainer.onmousedown = e => e.preventDefault(); // Prevent keyboard hiding when tapping outside letters
+        function showKeyboard(keyboard) {
+            const container = document.getElementById('keyboard-container');
+            while (container.firstChild) {
+                container.removeChild(container.firstChild);
+            }
+
+            container.appendChild(keyboard);
+            container.style.display = "flex";
+        }
+
+        function checkAnswer(index) {
+            let word = gameData.words[index]
+            const inputElement = document.getElementById(`word${index}`);
+            const userAnswer = inputElement.innerHTML.toUpperCase().replace(/[^A-Z]/g, '');
+            const correctAnswer = word.answer.toUpperCase().replace(/[^A-Z]/g, '');
+
+
+            if (userAnswer === correctAnswer) {
+                inputElement.classList.add("correct");
+                inputElement.classList.remove("wrong");
+                return true;
+            } else {
+                inputElement.classList.add("wrong");
+                inputElement.classList.remove("correct");
+                return false;
+            }
+        }
+
+        function checkAnswers() {
+            let allCorrect = true;
+            console.log("Check")
+            gameData.words.forEach((word, index) => {
+                const inputElement = document.getElementById(`word${index}`);
+                const userAnswer = inputElement.innerHTML.toUpperCase();
+                const correctAnswer = word.answer.toUpperCase();
+
+                if (userAnswer === correctAnswer) {
+                    inputElement.classList.add("correct");
+                    inputElement.classList.remove("wrong");
+                } else {
+                    inputElement.classList.add("wrong");
+                    inputElement.classList.remove("correct");
+                    allCorrect = false;
+                }
+            });
+
+            if (allCorrect && gameData.theme) {
+                alert(`Congratulations! The theme is: ${gameData.theme}`);
+            }
+        }
+        /*
+                document.addEventListener("click",function(e){
+                    if (!e.target.closest(".input") && !e.target.closest(".keyboard-button")) {
+                        blur();
+                    }
+                })
+        */
+
+        window.addEventListener('focus', function () {
+            // if (document.activeElement.classList.contains("input"))
+            //     showKeyboard(keyboard)
+        });
+
+
+        window.onload = loadGame;
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+/*
+body {
+    touch-action: manipulation;    
+}
+    */
+
+body.default.light.theme {
+    background-color: #FDF3EB;
+}
+
+body.default.dark.theme {
+    background-color: #051435;
+}

@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Time",
+    "words": [
+        {
+            "word": "WK",
+            "clue": "It repeats every seven days.",
+            "answer": "WEEK"
+        },
+        {
+            "word": "BRTHD",
+            "clue": "Have a happy one.",
+            "answer": "BIRTHDAY"
+        },
+        {
+            "word": "HRGLSS",
+            "clue": "It's in your hands but slips away.",
+            "answer": "HOURGLASS"
+        },
+        {
+            "word": "TM",
+            "clue": "It waits for no one.",
+            "answer": "TIME"
+        },
+        {
+            "word": "SNST",
+            "clue": "A start and an end.",
+            "answer": "SUNSET"
+        }
+    ]
+}

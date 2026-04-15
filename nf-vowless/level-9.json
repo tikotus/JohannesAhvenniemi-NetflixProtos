@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Mythical Creatures",
+    "words": [
+        {
+            "word": "NCRN",
+            "clue": "One horn, endless tales.",
+            "answer": "UNICORN"
+        },
+        {
+            "word": "PHNX",
+            "clue": "Born again in flames.",
+            "answer": "PHOENIX"
+        },
+        {
+            "word": "DRGN",
+            "clue": "Scaled terror of the skies.",
+            "answer": "DRAGON"
+        },
+        {
+            "word": "MRMD",
+            "clue": "Where sea meets song.",
+            "answer": "MERMAID"
+        },
+        {
+            "word": "PGSS",
+            "clue": "Wings from Olympus.",
+            "answer": "PEGASUS"
+        }
+    ]
+}

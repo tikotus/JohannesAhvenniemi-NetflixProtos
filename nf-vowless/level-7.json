@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Black and white",
+    "words": [
+        {
+            "word": "PND",
+            "clue": "Dressed for dinner, but sticks to bamboo",
+            "answer": "PANDA"
+        },
+        {
+            "word": "PN",
+            "clue": "Harmony of hammers and strings",
+            "answer": "PIANO"
+        },
+        {
+            "word": "RK",
+            "clue": "Starts in the corner",
+            "answer": "ROOK"
+        },
+        {
+            "word": "DLMTN",
+            "clue": "Easy to spot",
+            "answer": "DALMATIAN"
+        },
+        {
+            "word": "R",
+            "clue": "Twist & dunk",
+            "answer": "OREO"
+        }
+    ]
+}

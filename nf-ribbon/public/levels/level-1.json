@@ -1,0 +1,7 @@
+{
+    "id":"level-1",
+    "width":3,
+    "height":3,
+    "numberLocations":[0,2,6,8],
+    "fences":[]
+}

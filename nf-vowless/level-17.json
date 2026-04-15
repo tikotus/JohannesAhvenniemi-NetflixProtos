@@ -1,0 +1,36 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "In the morning",
+    "words": [
+        {
+            "word": "CFF",
+            "clue": "Bean brew",
+            "answer": "COFFEE"
+        },
+        {
+            "word": "JC",
+            "clue": "Electricity and vitamins",
+            "answer": "JUICE"
+        },
+        {
+            "word": "WK",
+            "clue": "No more dreams",
+            "answer": "AWAKE"
+        },
+        {
+            "word": "LRM",
+            "clue": "Unwanted but necessary",
+            "answer": "ALARM"
+        },
+        {
+            "word": "RL",
+            "clue": "Before expected time",
+            "answer": "EARLY"
+        }
+    ],
+    "fakes": [
+        "EE",
+        "OA"
+    ]
+}

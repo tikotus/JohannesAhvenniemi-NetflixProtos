@@ -1,0 +1,27 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Things That Make Us Feel",
+    "words": [
+        {
+            "clue": "Pure bliss.",
+            "answer": "EUPHORIA"
+        },
+        {
+            "clue": "Togetherness and warmth.",
+            "answer": "UNITY"
+        },
+        {
+            "clue": "Brief, intense joy.",
+            "answer": "ECSTASY"
+        },
+        {
+            "clue": "A waking dream.",
+            "answer": "REVERIE"
+        },
+        {
+            "clue": "Longing and nostalgia.",
+            "answer": "ELEGY"
+        }
+    ]
+}

@@ -1,0 +1,32 @@
+{
+    "title": "Guess the Vowless Words!",
+    "type": "std",
+    "theme": "Famous Songs",
+    "words": [
+        {
+            "word": "MGN",
+            "clue": "A vision of peace.",
+            "answer": "IMAGINE"
+        },
+        {
+            "word": "HLLLJH",
+            "clue": "A sacred song of reverence.",
+            "answer": "HALLELUJAH"
+        },
+        {
+            "word": "FRC",
+            "clue": "The rains bless this continent.",
+            "answer": "AFRICA"
+        },
+        {
+            "word": "RSPCT",
+            "clue": "Demanded recognition.",
+            "answer": "RESPECT"
+        },
+        {
+            "word": "SMTHPRTR",
+            "clue": "Effortless charm.",
+            "answer": "SMOOTH OPERATOR"
+        }
+    ]
+}

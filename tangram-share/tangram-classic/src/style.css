@@ -1,0 +1,29 @@
+/* CSS Reset for Fullscreen Canvas */
+html, body {
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Prevents scrollbars */
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    display: block; /* Removes default margin for the canvas */
+}
+
+/* Ensures the canvas is always full screen */
+canvas {
+    width: 100svw;
+    height: 100svh;
+    object-fit: cover;
+}
+
+/* Optional: Prevents users from selecting content and improves game interaction */
+body, canvas {
+    -webkit-touch-callout: none; /* iOS Safari */
+    -webkit-user-select: none; /* Safari */
+    -khtml-user-select: none; /* Konqueror HTML */
+    -moz-user-select: none; /* Old versions of Firefox */
+    -ms-user-select: none; /* Internet Explorer/Edge */
+    user-select: none; /* Non-prefixed version, currently supported by Chrome, Opera, and Firefox */
+}
